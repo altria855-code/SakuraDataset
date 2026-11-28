@@ -233,11 +233,53 @@ python packaging/build_minimal.py
 - 仅支持 Windows
 - 模型权重、网络和代理由用户自行准备
 
-## 相关推荐
+## 相关推荐：Sakura 桌宠
 
-- [Sakura 桌宠](https://github.com/Rvosy/Sakura)：一个相关的 Sakura 桌面宠物项目，推荐看看。
+推荐另一个独立的 Sakura 项目：
 
-本项目是 GPT TTS 数据预处理工具；Sakura 桌宠是独立的桌面角色项目，两者不是同一个软件。
+**[Sakura Desktop Pet / Sakura 桌宠](https://github.com/Rvosy/Sakura)**
+
+它是一个开源的 AI 桌面宠物 / 桌宠 Agent 框架，不是 TTS 工具。
+
+### 功能
+
+- 将自定义角色做成桌面宠物
+- 支持 `.char` 角色包
+- 角色工坊：人设、形态、立绘、表情标签、语音资源、配色
+- 屏幕感知：定期截屏，交给支持图片的模型判断，根据当前场景主动搭话
+- 可选插件：语音、长期记忆、浏览器操作等
+- 可以制作、导入和分享角色包
+
+### 平台与版本
+
+- 支持 Windows / macOS / Linux
+- 使用 Python
+- 最新版：**v1.4.0**
+- Windows 安装包：
+  - `Sakura-1.4.0-windows-x64-setup.exe` 约 62.6 MB
+  - 便携版约 96.4 MB
+
+### 使用要求
+
+- 一个角色包
+- 支持图片的模型服务
+- API 地址、API Key、模型名称
+- 模型服务可能收费，请查看服务商计费说明
+
+### 隐私注意
+
+开启屏幕感知后，程序会定期截屏，并把截图发送给你配置的模型服务。  
+使用前请确认模型服务商的隐私政策，并注意系统截图权限。
+
+### 许可与关系
+
+- Sakura 桌宠使用 **MIT License**
+- 本项目（Sakura Dataset）与 Sakura 桌宠是**两个独立软件**，代码和用途不同
+- 本项目负责 GPT TTS 数据预处理；Sakura 桌宠负责角色呈现、屏幕感知和 AI 交互
+
+- 仓库：https://github.com/Rvosy/Sakura
+- 安装教程：https://github.com/Rvosy/Sakura/blob/main/docs/guide/setup.md
+- 最新版：https://github.com/Rvosy/Sakura/releases/tag/v1.4.0
 
 ## 许可证
 

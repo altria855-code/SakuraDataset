@@ -178,6 +178,62 @@ SHA-256：
 7. ⑦ 检查 QC 结果
 8. ⑧ 选择剧集导出，或合并导出到角色文件夹
 
+## 导出后哪些东西用于 TTS 训练
+
+以单集导出为例：
+
+```text
+exports/<project>/<speaker>/<episode>/
+├─ wavs/
+├─ dataset.list
+├─ esd.list
+├─ dataset.jsonl
+├─ review.list
+├─ rejected.list
+└─ manifest.json
+```
+
+| 文件/目录 | 是否用于训练 | 用途 |
+|---|---|---|
+| `wavs/` | **需要** | 实际音频片段 |
+| `dataset.list` | **GPT-SoVITS 需要** | `路径|角色|ja|文本` |
+| `esd.list` | **Style-Bert-VITS2 需要** | `路径|角色|JP|文本` |
+| `dataset.jsonl` | 可选 | 给自定义脚本、审计或二次处理 |
+| `review.list` | **不直接用于训练** | uncertain 片段，供人工复核 |
+| `rejected.list` | **不直接用于训练** | 被 QC 拒绝的片段 |
+| `manifest.json` | 不用于训练 | 导出元数据 |
+
+### GPT-SoVITS
+
+训练只需：
+
+- `wavs/`
+- `dataset.list`
+
+把 `dataset.list` 作为训练标注列表，交给 GPT-SoVITS 的预处理/训练流程。  
+本项目不包含 GPT-SoVITS 训练器，训练本身需要在 GPT-SoVITS 项目里完成。
+
+### Style-Bert-VITS2
+
+训练只需：
+
+- `wavs/`
+- `esd.list`
+
+`esd.list` 已使用 SBV2 的 `JP` 语言标记。
+
+### 音频格式注意
+
+- 当前导出的 wav 保持抽音时的格式，通常是 **44.1kHz / 立体声**
+- 训练器预处理通常会重采样；如果你的训练器要求 mono/32kHz，请先统一转换
+- `dataset.list` / `esd.list` 当前保存的是**绝对路径**
+- 如果移动了导出文件夹，需要同步更新 list 里的路径，或在训练器里重新生成
+
+### 不要直接混入训练集
+
+`review.list` 和 `rejected.list` 不是训练数据。  
+先把 `review.list` 里的 uncertain 片段人工听审、修改文本或删除，再重新运行 QC/导出。
+
 ## 模型来源
 
 - 人声分离：`licyk/rvc-model` 中的 BS-RoFormer ViperX-1297

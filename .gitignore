@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+.pytest_cache/
+
+# Node
+node_modules/
+desktop/frontend/dist/
+
+# Build / runtime / models
+dist/
+build/
+models/
+bin/
+projects/
+exports/
+check_exports*/
+tmp/
+work/
+*.mp4
+*.mkv
+*.wav
+*.flac
+
+# Local data
+config.json
+*.log

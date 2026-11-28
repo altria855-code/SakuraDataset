@@ -7,6 +7,39 @@
 
 ![主界面](docs/screenshots/main.png)
 
+## 这个工具是做什么的
+
+适合这样的人：
+
+- 有自己合法持有的动画、视频或录音素材
+- 想为 GPT-SoVITS、Style-Bert-VITS2 等 TTS 项目准备训练数据
+- 需要从长视频里按字幕切出目标角色的干净语音，并配上日文文本
+- 希望全程本地处理，不想把片源上传到在线服务
+
+它把过程拆成 8 个可检查的步骤：
+
+```text
+项目 → 导入 → 抽音/分离 → 字幕切句
+→ 声纹/目标角色 → 目标 ASR → QC → 导出
+```
+
+最终输出的是**训练数据**，不是模型本身：
+
+- 切好的 wav
+- `dataset.list`（GPT-SoVITS）
+- `esd.list`（SBV2）
+- `dataset.jsonl`
+- review / rejected 清单
+
+## 这个工具不是什么
+
+- **不训练模型**：不包含 GPT-SoVITS/SBV2 训练器
+- **不提供动漫下载**：没有爬虫、录屏、BT、网盘解析
+- **不绕过 DRM**：不处理加密流
+- **不附带人物模型或声音模型**：模型由用户自行下载/选择
+- **不是在线服务**：片源和中间数据默认只在本机
+- **不授予片源版权**：用户必须自己拥有素材的使用权
+
 ## 功能
 
 - ① 项目管理：多项目、多集、缩略图、本集媒体信息
@@ -176,6 +209,66 @@ python packaging/build_minimal.py
 - 仅支持 Windows
 - 模型权重、网络和代理由用户自行准备
 
-## License
+## 许可证
 
-本项目代码使用 MIT License；第三方组件、模型和 FFmpeg 构建物遵循各自许可证，详见 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)。
+### 本项目原创代码
+
+本项目原创代码使用 **MIT License**，见 [`LICENSE`](LICENSE)。
+
+MIT 允许：
+
+- 使用
+- 复制
+- 修改
+- 合并
+- 发布
+- 再许可
+- 销售
+
+条件：
+
+- 保留版权声明和 MIT 许可证文本
+- 软件按“原样”提供，不附带担保
+
+MIT **不覆盖**：
+
+- 第三方代码和运行时
+- FFmpeg 构建物
+- 模型权重
+- 动漫片源、角色立绘、角色语音
+- 用户导出的数据集内容
+
+### 第三方组件
+
+仓库和运行时使用/依赖的第三方组件遵循各自许可证，主要包括：
+
+| 组件 | 许可证/说明 |
+|---|---|
+| Python | PSF License |
+| FastAPI / Starlette / Uvicorn | MIT / BSD |
+| pywebview | BSD |
+| PyTorch / torchaudio | BSD-3-Clause；CUDA 运行时另受 NVIDIA 条款约束 |
+| faster-whisper / CTranslate2 | MIT / Apache 等，以上游为准 |
+| SpeechBrain | Apache-2.0 |
+| librosa / soundfile / scikit-learn / NumPy | ISC / BSD 系列 |
+| FFmpeg | LGPL 或 GPL，取决于具体构建；再分发时必须遵守对应构建的许可证和源码提供义务 |
+| UVR5 / BS-RoFormer 代码 | 遵循上游仓库许可证，不能简单按本项目 MIT 重新许可 |
+| anime_speaker_embedding | MIT（以包元数据/上游仓库为准） |
+
+详见 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)。  
+如果要把本项目用于商业分发，请先逐项核对第三方许可证，尤其是 FFmpeg 和 CUDA。
+
+### 模型权重
+
+模型不随仓库/安装包分发。下载或使用前，请查看对应模型卡和许可证：
+
+- BS-RoFormer：`licyk/rvc-model`
+- 动漫声纹：`litagin/anime_speaker_embedding_ecapa_tdnn_groupnorm`
+- ASR：`Systran/faster-whisper-large-v3`
+
+模型许可证可能与本项目 MIT 不同；MIT 不会自动适用于模型权重。
+
+### 片源和用户数据
+
+本项目不授予任何动漫、影视、角色或声音的权利。  
+用户需要自行确认片源、字幕、角色声音和导出数据集的合法使用范围。

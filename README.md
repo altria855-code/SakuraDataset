@@ -1,7 +1,12 @@
-# Sakura Dataset
+# Sakura VoicePrep
+
+**Anime TTS dataset preparation for GPT-SoVITS / Style-Bert-VITS2.**  
+Cut target-character voice from anime/video subtitles, cluster the same character across episodes, run target-only ASR and QC, then export training manifests.
 
 本地优先的 **GPT TTS 预处理流程**工具。  
 从用户自己的视频片源出发，完成导入、抽音、人声分离、字幕切句、跨集声纹聚类、目标角色 ASR、QC 和 GPT-SoVITS / Style-Bert-VITS2 导出。
+
+关键词：`GPT-SoVITS` · `Style-Bert-VITS2` · `anime TTS` · `voice dataset` · `speaker embedding` · `subtitle cutting` · `faster-whisper` · `cross-episode speaker clustering`
 
 ## 项目目的
 
@@ -114,7 +119,7 @@ GPT-SoVITS / SBV2 数据集
 
 ### GitHub 最小安装器（推荐）
 
-从 [Releases](https://github.com/altria855-code/SakuraDataset/releases/latest) 下载：
+从 [Releases](https://github.com/altria855-code/sakura-voiceprep/releases/latest) 下载：
 
 ```text
 SakuraDatasetSetup.exe
@@ -344,7 +349,7 @@ python packaging/build_minimal.py
 ### 许可与关系
 
 - Sakura 桌宠使用 **MIT License**
-- 本项目（Sakura Dataset）与 Sakura 桌宠是**两个独立软件**，代码和用途不同
+- 本项目（Sakura VoicePrep）与 Sakura 桌宠是**两个独立软件**，代码和用途不同
 - 本项目负责 GPT TTS 数据预处理；Sakura 桌宠负责角色呈现、屏幕感知和 AI 交互
 
 - 仓库：https://github.com/Rvosy/Sakura

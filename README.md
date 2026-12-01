@@ -8,6 +8,14 @@ Cut target-character voice from anime/video subtitles, cluster the same characte
 
 关键词：`GPT-SoVITS` · `Style-Bert-VITS2` · `anime TTS` · `voice dataset` · `speaker embedding` · `subtitle cutting` · `faster-whisper` · `cross-episode speaker clustering`
 
+## 路线优先级
+
+**第一优先：GPT-SoVITS。**  
+默认导出以 GPT-SoVITS 的 `dataset.list` 为主，训练文档和默认参数优先按 GPT-SoVITS 考虑。
+
+**第二优先：Style-Bert-VITS2。**  
+继续保留 `esd.list` 兼容输出，但不是主要优化目标。
+
 ## 项目目的
 
 本项目聚焦于动漫角色在 TTS 前期流程中的**素材抽取环节**：
